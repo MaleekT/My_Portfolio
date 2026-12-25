@@ -33,7 +33,7 @@ const description =
   "I combine thoughtful design with precise development to create websites that feel effortless to use and deliver real business value. Based in Lagos, Nigeria.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://maleektaiwo.pages.dev"),
+  metadataBase: new URL("https://maleektaiwo.vercel.app"),
   title,
   description,
   authors: [{ name: "Maleek Taiwo" }],

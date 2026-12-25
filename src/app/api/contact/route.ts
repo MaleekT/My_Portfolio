@@ -1,3 +1,4 @@
+import { NextResponse } from "next/server";
 import { EMAIL } from "@/data/contact";
 import { readEnquiry, writeEmail } from "@/lib/enquiry";
 
@@ -10,14 +11,8 @@ const MAX_BODY = 40_000;
 // Free Resend tier sends from this shared address; replies route to the visitor.
 const MAIL_FROM = "Portfolio Contact <onboarding@resend.dev>";
 
-/** The two keys, kept as secrets in the Cloudflare dashboard. */
-interface Env {
-  TURNSTILE_SECRET_KEY?: string;
-  RESEND_API_KEY?: string;
-}
-
 const refuse = (status: number, error: string) =>
-  Response.json({ success: false, error }, { status });
+  NextResponse.json({ success: false, error }, { status });
 
 async function readBody(req: Request): Promise<Record<string, unknown> | null> {
   if (Number(req.headers.get("content-length")) > MAX_BODY) return null;
@@ -31,19 +26,20 @@ async function readBody(req: Request): Promise<Record<string, unknown> | null> {
   }
 }
 
-/** POST /api/contact: the only part of the site that runs on a server. Cloudflare Pages finds it by its path. */
-export async function onRequestPost({ request, env }: { request: Request; env: Env }) {
-  const { TURNSTILE_SECRET_KEY: secret, RESEND_API_KEY: resendKey } = env;
+/** The only part of the site that runs on a server. */
+export async function POST(req: Request) {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  const resendKey = process.env.RESEND_API_KEY;
   if (!secret || !resendKey) {
     console.error("The contact form needs TURNSTILE_SECRET_KEY and RESEND_API_KEY");
     return refuse(500, "Server is not configured for contact form.");
   }
 
-  const body = await readBody(request);
+  const body = await readBody(req);
   if (!body) return refuse(400, "Invalid request.");
 
   // Honeypot: a filled botcheck means a bot; pretend success and drop it.
-  if (body.botcheck) return Response.json({ success: true });
+  if (body.botcheck) return NextResponse.json({ success: true });
 
   const enquiry = readEnquiry(body);
   const { token } = body;
@@ -82,7 +78,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       console.error(`Resend send failed [${sendRes.status}]:`, await sendRes.text());
       return refuse(502, "Delivery failed. Please try again.");
     }
-    return Response.json({ success: true });
+    return NextResponse.json({ success: true });
   } catch (error) {
     console.error("contact route error:", error);
     return refuse(500, "Something went wrong. Please try again.");

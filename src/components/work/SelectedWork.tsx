@@ -300,18 +300,16 @@ export function SelectedWork() {
                   <ArrowLeft className={styles.nudgeLeft} />
                   All work
                 </button>
-                {!project.siteDown && (
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit the live site: ${project.name}`}
-                    className={styles.quiet}
-                  >
-                    Visit the live site
-                    <ArrowOut />
-                  </a>
-                )}
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit the live site: ${project.name}`}
+                  className={styles.quiet}
+                >
+                  Visit the live site
+                  <ArrowOut />
+                </a>
               </div>
               <h3 id="case-title" ref={titleRef} tabIndex={-1}>
                 {project.name}

@@ -24,8 +24,6 @@ export interface Project {
   results: string;
   highlights: string[];
   url: string;
-  /** Set while the live site is down, so nobody is sent to an error page */
-  siteDown?: boolean;
 }
 
 export const projects: Project[] = [
@@ -73,7 +71,6 @@ export const projects: Project[] = [
     results: "The payoff is watching the loser's stake land in the winner's wallet seconds after it settles. It works for the kind of private, one-on-one bet that prediction markets were never really built for, with no liquidity needed and very little trust required.",
     highlights: ["AI-Proposed Settlement","Trust-Minimized Contract","3-Hour Challenge Window","Live on Arc Testnet"],
     url: "https://pop-arc.vercel.app",
-    siteDown: true,
   },
   {
     id: "split",
@@ -89,7 +86,6 @@ export const projects: Project[] = [
     results: "The result is a savings tool that runs on its own. Money splits the moment it arrives, and there's a clean dashboard for managing your buckets, activity, and goals on both desktop and mobile.",
     highlights: ["On-Chain USDC Auto-Splitting","Wallet-Native UX","Sub-1s Routing on Arc","Live on Arc Testnet"],
     url: "https://split-arc.vercel.app",
-    siteDown: true,
   },
   {
     id: "vantage-point",
