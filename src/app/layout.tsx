@@ -1,72 +1,66 @@
 import type { Metadata } from "next";
-import { Syne, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { PRE_PAINT_SCRIPT } from "@/lib/site";
 import "./globals.css";
 
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-syne",
-  display: "swap",
+// Schibsted Grotesk and Nanum Pen Script, both under the SIL Open Font License. They live in the
+// project, so a build never depends on reaching Google Fonts.
+const grotesk = localFont({
+  src: "../assets/fonts/schibsted-grotesk.woff2",
+  weight: "400 900",
+  variable: "--font-grotesk",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-space-grotesk",
-  display: "swap",
+/** Only a few words in How I think, so it does not hold up the first screen */
+const groteskItalic = localFont({
+  src: "../assets/fonts/schibsted-grotesk-italic.woff2",
+  weight: "400 900",
+  style: "italic",
+  variable: "--font-grotesk-italic",
+  preload: false,
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
+/** The handwriting under the instant photo */
+const pen = localFont({
+  src: "../assets/fonts/nanum-pen-script.woff2",
+  weight: "400",
+  variable: "--font-pen",
+  preload: false,
 });
+
+const title = "Maleek Taiwo | UI/UX designer and website developer";
+const description =
+  "I combine thoughtful design with precise development to create websites that feel effortless to use and deliver real business value. Based in Lagos, Nigeria.";
 
 export const metadata: Metadata = {
-  title: "Maleek Taiwo | UI/UX Designer & Webflow Developer",
-  description:
-    "I design and build websites that work as hard as you do. Clean interfaces, solid code, real results. UI/UX Designer and Webflow Developer based in Lagos, Nigeria.",
-  keywords: [
-    "UI/UX Designer",
-    "Webflow Developer",
-    "Lagos",
-    "Nigeria",
-    "Portfolio",
-    "Freelance",
-    "Remote",
-  ],
+  metadataBase: new URL("https://maleektaiwo.pages.dev"),
+  title,
+  description,
   authors: [{ name: "Maleek Taiwo" }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Maleek Taiwo | UI/UX Designer & Webflow Developer",
-    description:
-      "I design and build websites that work as hard as you do. Clean interfaces, solid code, real results.",
-    url: "https://maleektaiwo.com",
-    siteName: "Maleek Taiwo Portfolio",
+    title,
+    description,
+    url: "/",
+    siteName: "Maleek Taiwo",
     locale: "en_US",
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Maleek Taiwo | UI/UX Designer & Webflow Developer",
-    description:
-      "I design and build websites that work as hard as you do. Clean interfaces, solid code, real results.",
-    creator: "@_MasterMal",
-  },
+  twitter: { card: "summary", title, description, creator: "@_MasterMal" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
+    // The script below changes <html> before React arrives, so its attributes are not compared.
     <html
       lang="en"
       data-theme="dark"
+      className={`${grotesk.variable} ${groteskItalic.variable} ${pen.variable}`}
       suppressHydrationWarning
-      className={`${syne.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PRE_PAINT_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

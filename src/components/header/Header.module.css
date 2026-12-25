@@ -1,0 +1,85 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 22px 32px;
+}
+
+.home,
+.nav a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.home {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.mark {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  width: 37px;
+}
+
+.mark span {
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--ink);
+}
+
+/* The right margin keeps the links clear of the light cord. */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  margin-right: max(0px, calc(720px - 50vw));
+  font-size: 16px;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 1231.98px) {
+  .nav {
+    margin-right: 91px;
+  }
+
+  .nav a {
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 743.98px) {
+  .header {
+    gap: 2px 16px;
+    padding: 14px 20px 6px;
+  }
+
+  .nav {
+    gap: 22px;
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 349.98px) {
+  .nav {
+    gap: 8px;
+  }
+}

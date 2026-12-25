@@ -1,0 +1,173 @@
+.wall {
+  position: absolute;
+  top: 0;
+  left: 64px;
+  width: 1136px;
+  height: 552px;
+  pointer-events: none;
+  cursor: pointer;
+}
+
+.wall[data-open] {
+  cursor: default;
+}
+
+.part {
+  position: absolute;
+}
+
+.move {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 520ms var(--ease-in-out) var(--wait);
+}
+
+.move svg {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  overflow: visible;
+  pointer-events: auto;
+}
+
+/* front, side and top of a block. --art is the drawing on its face */
+.tone1 {
+  --front: #dbf0d9;
+  --side: #8cbfa5;
+  --top: #fafcf5;
+  --art: #0f6145;
+}
+
+.tone2,
+.tone3,
+.tone4 {
+  --art: #dbf0d9;
+}
+
+.tone2 {
+  --front: #84c0a2;
+  --side: #3a8264;
+  --top: #b9dac8;
+}
+
+.tone3 {
+  --front: #2d7c5d;
+  --side: #154f39;
+  --top: #51ab85;
+}
+
+.tone4 {
+  --front: #0f6145;
+  --side: #043b29;
+  --top: #1c7f5c;
+}
+
+:global(html[data-theme="light"]) .tone1 {
+  --front: #03231a;
+  --side: #00180e;
+  --top: #2c654e;
+  --art: #dbf0d9;
+}
+
+:global(html[data-theme="light"]) :is(.tone2, .tone3, .tone4) {
+  --art: #03231a;
+}
+
+:global(html[data-theme="light"]) .tone2 {
+  --front: #4b876b;
+  --side: #315a47;
+  --top: #88b9a0;
+}
+
+:global(html[data-theme="light"]) .tone3 {
+  --front: #b7d4c3;
+  --side: #78b093;
+  --top: #daead9;
+}
+
+:global(html[data-theme="light"]) .tone4 {
+  --front: #dbf0d9;
+  --side: #b0d1be;
+  --top: #f1f8ed;
+}
+
+.front {
+  fill: var(--front);
+}
+
+.side {
+  fill: var(--side);
+}
+
+.top {
+  fill: var(--top);
+}
+
+.art {
+  fill: var(--art);
+}
+
+.picture,
+.whole {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 480px 300px;
+}
+
+.picture {
+  background-color: #1d2b27;
+  box-shadow: inset 0 0 0 1px rgba(3, 35, 26, 0.34);
+  pointer-events: auto;
+}
+
+.whole {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.whole[data-shown] {
+  opacity: 1;
+  transition: opacity 200ms ease 560ms;
+}
+
+/* The building shrinks to the room there is. --k is its scale, worked out from the page width. */
+@media (max-width: 1231.98px) {
+  .wall {
+    top: auto;
+    bottom: 87px;
+    left: 0;
+    height: 465px;
+    transform: translate(calc(100cqw - 8px - 1140px * var(--k)), 0) scale(var(--k));
+    transform-origin: 0 100%;
+    transition: transform 520ms var(--ease-in-out);
+  }
+}
+
+@media (max-width: 743.98px) {
+  .wall {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    height: 0;
+    transform: translate(
+        calc(50cqw - 20px - 810px * var(--k)),
+        calc(-57px - 465px * var(--k))
+      )
+      scale(var(--k));
+    transform-origin: 0 0;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall,
+  .move {
+    transition: none;
+  }
+
+  .whole[data-shown] {
+    transition: opacity 200ms ease;
+  }
+}

@@ -1,42 +1,26 @@
-"use client";
-
-import Navigation from "@/components/layout/Navigation";
-import Footer from "@/components/layout/Footer";
-import SmoothScroll from "@/components/layout/SmoothScroll";
-import Hero from "@/components/sections/Hero";
-import SelectedWork from "@/components/sections/SelectedWork";
-import Skills from "@/components/sections/Skills";
-import Process from "@/components/sections/Process";
-import HowIThink from "@/components/sections/HowIThink";
-import Contact from "@/components/sections/Contact";
-import Chatbot from "@/components/ui/Chatbot";
-import MotionLayer from "@/components/ui/MotionLayer";
-import IntroGate from "@/components/ui/IntroGate";
+import { Contact } from "@/components/contact/Contact";
+import { Entrance } from "@/components/entrance/Entrance";
+import { Footer } from "@/components/footer/Footer";
+import { Header } from "@/components/header/Header";
+import { Hero } from "@/components/hero/Hero";
+import { Process } from "@/components/process/Process";
+import { Think } from "@/components/think/Think";
+import { Tools } from "@/components/tools/Tools";
+import { SelectedWork } from "@/components/work/SelectedWork";
 
 export default function Home() {
   return (
-    <>
-      <SmoothScroll>
-        <Navigation />
-
+    <Entrance>
+      <Header />
+      <main>
         <Hero />
-
         <SelectedWork />
-
-        <Skills />
-
+        <Tools />
         <Process />
-
-        <HowIThink />
-
+        <Think />
         <Contact />
-
-        <Footer />
-      </SmoothScroll>
-
-      <Chatbot />
-      <MotionLayer />
-      <IntroGate />
-    </>
+      </main>
+      <Footer />
+    </Entrance>
   );
 }

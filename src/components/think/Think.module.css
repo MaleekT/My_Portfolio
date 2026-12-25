@@ -1,0 +1,451 @@
+.band {
+  padding: 56px 0 64px;
+}
+
+.section {
+  --road: rgba(251, 246, 236, 0.42);
+  --glow: rgba(72, 170, 122, 0.36);
+
+  position: relative;
+  height: 552px;
+  overflow: clip;
+  container-type: inline-size;
+}
+
+:global(html[data-theme="light"]) .section {
+  --road: rgba(2, 35, 26, 0.42);
+  --glow: rgba(38, 150, 98, 0.26);
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1200px;
+  height: 552px;
+  margin-left: -600px;
+}
+
+/* the light that fills the room behind the first thought */
+.room {
+  --fade: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.12) 9%,
+    rgba(0, 0, 0, 0.5) 21%,
+    #000 38%,
+    #000 62%,
+    rgba(0, 0, 0, 0.5) 79%,
+    rgba(0, 0, 0, 0.12) 91%,
+    transparent
+  );
+
+  position: absolute;
+  top: 0;
+  left: -600px;
+  width: 2400px;
+  height: 552px;
+  overflow: hidden;
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 700ms var(--ease-out);
+}
+
+.section[data-lit="0"] .room {
+  opacity: 1;
+}
+
+.room div {
+  position: absolute;
+  top: -270px;
+  left: 270px;
+  width: 1100px;
+  height: 1100px;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  transition: transform 700ms var(--ease-out);
+}
+
+.line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.line path {
+  fill: none;
+  stroke-linecap: round;
+  visibility: hidden;
+}
+
+.roads path {
+  stroke: var(--road);
+  stroke-width: 1.5px;
+}
+
+.trails path {
+  stroke: var(--accent);
+  stroke-width: 2.5px;
+}
+
+.light circle {
+  fill: var(--accent);
+}
+
+.light circle:first-child {
+  opacity: 0.22;
+}
+
+.roads,
+.tip {
+  transition: opacity 450ms ease;
+}
+
+.head {
+  position: absolute;
+  top: 24px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.head span {
+  width: 56px;
+  height: 1.5px;
+  background: var(--road);
+}
+
+.head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+
+.thoughts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* journey.ts reads where the thoughts are and how large their type is, and lays the line between them. */
+.thoughts li {
+  position: absolute;
+  color: var(--muted);
+  transition:
+    color 300ms ease var(--wait),
+    opacity 450ms ease;
+}
+
+.thoughts li[data-on] {
+  color: var(--ink);
+}
+
+.section[data-lit="2"] :is(.roads, .tip, .thoughts li:not(:nth-child(3))) {
+  opacity: 0.26;
+}
+
+.thoughts button {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.thoughts button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 10px;
+}
+
+.thoughts button > span {
+  display: block;
+  width: max-content;
+}
+
+.thoughts em {
+  color: var(--accent);
+  font-family: var(--font-grotesk-italic), var(--font);
+  font-style: italic;
+}
+
+.thoughts .number {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+}
+
+.thoughts li:nth-child(1) {
+  top: 172px;
+  left: 0;
+  font-size: 64px;
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.thoughts li:nth-child(2) {
+  top: 40px;
+  left: 504px;
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.012em;
+}
+
+.thoughts li:nth-child(3) {
+  top: 314px;
+  left: 560px;
+  font-size: 92px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.thoughts li:nth-child(4) {
+  top: 178px;
+  left: 1006px;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
+/* room for each thought to move, and focus that brings the whole section on screen */
+.thoughts li:nth-child(1) button {
+  padding-bottom: 4px;
+  scroll-margin: 180px 0 150px;
+}
+
+.thoughts li:nth-child(2) button {
+  padding-right: 58px;
+  scroll-margin: 48px 0 348px;
+}
+
+.thoughts li:nth-child(3) button {
+  padding: 0 62px 10px 0;
+  scroll-margin: 322px 0 18px;
+}
+
+.thoughts li:nth-child(4) button {
+  margin-left: -6px;
+  padding: 0 22px 30px 6px;
+  scroll-margin: 186px 0 200px;
+}
+
+/* the longest takes the longest */
+.letter {
+  display: inline-block;
+  transition: transform 300ms var(--ease-out);
+}
+
+.section[data-lit="1"] .letter {
+  transform: translateX(calc(var(--n) * 7px));
+  transition-duration: 3200ms;
+}
+
+.less,
+.better {
+  transform-origin: 0 82%;
+  transition: transform 700ms var(--ease-out);
+}
+
+.section[data-lit="2"] .less {
+  transform: scale(0.5);
+}
+
+.section[data-lit="2"] .better {
+  transform: scale(1.16);
+}
+
+/* people come first, and panels lose their hold */
+.people {
+  transform-origin: 0 82%;
+  transition: transform 500ms var(--ease-out);
+}
+
+.panels {
+  transform-origin: 2% 20%;
+  transition: transform 600ms var(--ease-out);
+}
+
+.section[data-lit="3"] .people {
+  transform: scale(1.18);
+}
+
+.section[data-lit="3"] .panels {
+  transform: rotate(11deg);
+  transition-delay: 90ms;
+}
+
+.tip {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Tablets: the laptop's drawing, smaller, but the small thoughts stay easy to read. */
+@media (max-width: 1231.98px) {
+  .section {
+    height: auto;
+  }
+
+  .stage {
+    --k: tan(atan2(calc(100cqw - 64px), 1200px));
+
+    position: relative;
+    left: 0;
+    width: auto;
+    height: max(552px * var(--k), 380px);
+    margin: 0 32px;
+  }
+
+  .room {
+    left: -32px;
+    width: 100cqw;
+    height: 100%;
+  }
+
+  .head {
+    top: 8px;
+  }
+
+  .tip {
+    bottom: 12px;
+  }
+
+  .thoughts li:nth-child(1) {
+    top: calc(172px * var(--k));
+    font-size: calc(64px * var(--k));
+  }
+
+  /* a little to the left, clear of the line that leaves it */
+  .thoughts li:nth-child(2) {
+    top: calc(40px * var(--k));
+    left: calc(554px * var(--k) - 50px);
+    font-size: max(20px, 27px * var(--k));
+  }
+
+  .thoughts li:nth-child(3) {
+    top: calc(314px * var(--k));
+    left: calc(560px * var(--k));
+    font-size: calc(92px * var(--k));
+  }
+
+  .thoughts li:nth-child(4) {
+    top: calc(178px * var(--k));
+    left: calc(1006px * var(--k));
+    font-size: max(22px, 34px * var(--k));
+  }
+
+  .thoughts li:nth-child(n) button {
+    scroll-margin: 90px 0;
+  }
+}
+
+/* Phones: one thought under the other. */
+@media (max-width: 743.98px) {
+  .band {
+    padding: 56px 0 48px;
+  }
+
+  .stage {
+    --room: calc(100cqw - 40px);
+    --size1: min(54px, var(--room) / 7.1);
+    --size2: 26px;
+    --size3: min(80px, var(--room) / 5.2);
+    --size4: 34px;
+    --top1: 58px;
+    --top2: calc(var(--top1) + 88px + 3.12 * var(--size1));
+    --top3: calc(var(--top2) + 88px + 5.12 * var(--size2));
+    --top4: calc(var(--top3) + 88px + 2 * var(--size3));
+    --end: calc(var(--top4) + 26px + 3.48 * var(--size4));
+
+    height: calc(var(--end) + 76px);
+    margin: 0 20px;
+  }
+
+  .room {
+    left: -20px;
+  }
+
+  .head {
+    top: 0;
+    right: auto;
+    left: 0;
+  }
+
+  .head span {
+    display: none;
+  }
+
+  .tip {
+    top: calc(var(--end) + 34px);
+    bottom: auto;
+  }
+
+  .thoughts li:nth-child(1) {
+    top: var(--top1);
+    font-size: var(--size1);
+  }
+
+  .thoughts li:nth-child(2) {
+    top: var(--top2);
+    left: clamp(0px, var(--room) - 9.71 * var(--size2) - 58px, 300px);
+    font-size: var(--size2);
+  }
+
+  .thoughts li:nth-child(3) {
+    top: var(--top3);
+    left: 0;
+    font-size: var(--size3);
+  }
+
+  .thoughts li:nth-child(4) {
+    top: var(--top4);
+    left: clamp(0px, var(--room) - 5.97 * var(--size4) - 4px, 330px);
+    font-size: var(--size4);
+  }
+}
+
+@media (max-width: 369.98px) {
+  .stage {
+    --size2: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room,
+  .room div,
+  .roads,
+  .tip,
+  .thoughts li,
+  .letter,
+  .section[data-lit="1"] .letter,
+  .less,
+  .better,
+  .people,
+  .panels {
+    transition: none;
+  }
+}

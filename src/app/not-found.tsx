@@ -1,14 +1,14 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = { title: "Page not found | Maleek Taiwo" };
+
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-bg-primary">
-      <div className="text-center">
-        <h1 className="font-display text-[clamp(3rem,8vw,6rem)] font-bold leading-none text-text-primary">
-          404
-        </h1>
-        <p className="mt-4 font-mono text-sm tracking-widest text-accent uppercase">
-          Page Not Found
-        </p>
-      </div>
+    <main className="not-found">
+      <h1>This page isn&apos;t here</h1>
+      <p>The link may be old, or the address may have a typo.</p>
+      <Link href="/">Go to the homepage</Link>
     </main>
   );
 }

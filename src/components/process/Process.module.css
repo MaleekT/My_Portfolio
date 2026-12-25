@@ -1,0 +1,380 @@
+.divider {
+  max-width: 1264px;
+  height: 72px;
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
+}
+
+.section {
+  --sun: #dbf0d9;
+  --far: #0a3629;
+  --near: #124532;
+  --ridge: #000e06;
+  --lit: #001a0f;
+  --on: #dbf0d9;
+  --off: #afcbbb;
+  --climber: #dbf0d9;
+  --tent: #5a9a7b;
+
+  position: relative;
+  height: 552px;
+  overflow: clip;
+  container-type: inline-size;
+}
+
+:global(html[data-theme="light"]) .section {
+  --far: #dae9dc;
+  --near: #afcbbb;
+  --ridge: #03231a;
+  --lit: #073b2a;
+  --on: #fafcf5;
+  --off: #bcd6c7;
+  --climber: #03231a;
+  --tent: #2c654e;
+}
+
+.sky {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: -2000px;
+  pointer-events: none;
+}
+
+.sun {
+  fill: var(--sun);
+}
+
+.far {
+  fill: var(--far);
+}
+
+.near {
+  fill: var(--near);
+}
+
+.tent {
+  fill: var(--tent);
+  transition: fill 200ms ease;
+}
+
+.tent[data-reached],
+.climber {
+  fill: var(--climber);
+}
+
+.ridge {
+  fill: var(--ridge);
+}
+
+.farSide {
+  display: none;
+  fill: var(--ridge);
+}
+
+.lit {
+  fill: var(--lit);
+}
+
+.edge {
+  display: none;
+}
+
+.stage {
+  /* the steps sit on the picture, so they shrink with it on a wide tablet */
+  --r: 1;
+
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1200px;
+  height: 552px;
+  margin-left: -600px;
+}
+
+.head {
+  position: absolute;
+  top: 24px;
+  left: 0;
+}
+
+.head h2 {
+  margin: 0;
+  font-size: clamp(34px, 4.2vw, 56px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.head p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 24px;
+  text-wrap: balance;
+}
+
+.head .touchTip,
+.head .scrollTip {
+  display: none;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  color: var(--on);
+  list-style: none;
+}
+
+.list li {
+  position: absolute;
+  top: calc(var(--y) * var(--r));
+  left: calc(var(--x) * var(--r));
+  box-sizing: border-box;
+  width: 276px;
+  height: calc(540px - var(--y) * var(--r));
+  padding-top: 84px;
+  cursor: pointer;
+}
+
+.list li:nth-child(1) {
+  --x: 0px;
+  --y: 281px;
+}
+
+.list li:nth-child(2) {
+  --x: 308px;
+  --y: 224px;
+}
+
+.list li:nth-child(3) {
+  --x: 616px;
+  --y: 168px;
+}
+
+.list li:nth-child(4) {
+  --x: 924px;
+  --y: 112px;
+}
+
+.list h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+
+.list button {
+  display: block;
+  box-sizing: border-box;
+  width: fit-content;
+  min-height: 44px;
+  margin: 0 0 0 -4px;
+  padding: 8px 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  /* focus brings the whole section on screen, not only the button */
+  scroll-margin: calc(var(--y) + 84px) 0 calc(424px - var(--y));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.list button:focus-visible {
+  outline: 3px solid var(--on);
+  outline-offset: 2px;
+}
+
+.list p {
+  margin: 7px 0 0;
+  color: var(--off);
+  font-size: 16px;
+  line-height: 24px;
+  text-wrap: pretty;
+  transition: color 180ms ease;
+}
+
+.list li[data-on] p {
+  color: var(--on);
+}
+
+/* A wide tablet: the same picture, smaller. */
+@media (max-width: 1231.98px) {
+  .sky,
+  .stage,
+  .section::before {
+    --r: tan(atan2(calc(100cqw - 64px), 1200px));
+  }
+
+  /* the ground goes on below the smaller picture */
+  .section::before {
+    position: absolute;
+    inset: calc(552px * var(--r) - 12px) 0 0;
+    background: var(--ridge);
+    content: "";
+  }
+
+  .sky {
+    transform: scale(var(--r));
+    transform-origin: 50% 0;
+  }
+
+  .stage {
+    width: calc(100cqw - 64px);
+    margin-left: calc(32px - 50cqw);
+  }
+
+  .head .mouseTip {
+    display: none;
+  }
+
+  .head .touchTip {
+    display: block;
+  }
+
+  .list li {
+    width: calc(276px * var(--r) + 10px);
+    padding-top: calc(84px * var(--r) + 4px);
+  }
+}
+
+/* A phone or an upright tablet: the picture stays at the top and the steps scroll up to it. */
+@media (max-width: 999.98px) {
+  .section {
+    --band: clamp(150px, 46svh, 400px);
+
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    scroll-margin-top: 24px;
+  }
+
+  .section::before {
+    display: none;
+  }
+
+  .stage {
+    display: contents;
+  }
+
+  .head {
+    position: relative;
+    z-index: 2;
+    top: 0;
+    padding: 0 32px 8px;
+    background: var(--bg);
+  }
+
+  .head .touchTip {
+    display: none;
+  }
+
+  .head .scrollTip {
+    display: block;
+  }
+
+  .sky {
+    position: sticky;
+    z-index: 1;
+    left: 0;
+    flex: none;
+    order: 1;
+    width: 100%;
+    height: var(--band);
+    margin-left: 0;
+    background: var(--bg);
+    transform: none;
+  }
+
+  .farSide {
+    display: inline;
+  }
+
+  .edge {
+    position: sticky;
+    z-index: 1;
+    top: calc(var(--band) - 4px);
+    display: block;
+    flex: none;
+    order: 1;
+    height: 44px;
+    margin: -4px 0 -40px;
+    background: linear-gradient(var(--ridge) 12px, transparent);
+    pointer-events: none;
+  }
+
+  .list {
+    position: relative;
+    order: 2;
+    margin-top: -1px;
+    padding: 0 32px 56px;
+    background: var(--ridge);
+  }
+
+  .list li {
+    position: relative;
+    top: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    align-items: start;
+    column-gap: 32px;
+    width: auto;
+    height: auto;
+    padding-top: 30px;
+  }
+
+  .list li:first-child {
+    padding-top: 46px;
+  }
+
+  .list button {
+    scroll-margin: calc(var(--band) + 40px) 0 40px;
+  }
+
+  .list p {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 743.98px) {
+  .divider {
+    height: 48px;
+  }
+
+  .section {
+    --band: clamp(150px, 46svh, 300px);
+  }
+
+  .head {
+    padding: 0 20px 8px;
+  }
+
+  .list {
+    padding: 0 20px 44px;
+  }
+
+  .list li {
+    display: block;
+    padding-top: 22px;
+  }
+
+  .list li:first-child {
+    padding-top: 38px;
+  }
+
+  .list p {
+    margin-top: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tent,
+  .list p {
+    transition: none;
+  }
+}

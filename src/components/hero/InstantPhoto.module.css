@@ -1,0 +1,254 @@
+.side {
+  --camera: #04402c;
+  --camera-shadow:
+    inset 0 1px 0 rgba(219, 240, 217, 0.18), 0 0 0 1px rgba(219, 240, 217, 0.24),
+    0 12px 26px rgba(0, 8, 4, 0.5);
+  --print-shadow: 0 1px 2px rgba(0, 8, 4, 0.5), 0 24px 50px rgba(0, 8, 4, 0.55);
+
+  flex: 0 1 440px;
+  min-width: 300px;
+}
+
+:global(html[data-theme="light"]) .side {
+  --camera: #03231a;
+  --camera-shadow: inset 0 1px 0 rgba(219, 240, 217, 0.2), 0 10px 24px rgba(3, 35, 26, 0.24);
+  --print-shadow:
+    0 0 0 1px rgba(3, 35, 26, 0.07), 0 1px 2px rgba(3, 35, 26, 0.14),
+    0 20px 44px rgba(3, 35, 26, 0.2);
+}
+
+.stage {
+  position: relative;
+  height: 560px;
+}
+
+/* 392 wide, so the 340 photo fits its slot. A screen with less room draws all of it smaller. */
+.body {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 196px);
+  width: 392px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--camera);
+  box-shadow: var(--camera-shadow);
+}
+
+.key {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  background: #dbf0d9;
+  box-shadow: inset 0 -2px 0 rgba(3, 35, 26, 0.35);
+  transition: transform 90ms ease-out;
+}
+
+.slot {
+  position: absolute;
+  top: 28px;
+  right: 22px;
+  left: 22px;
+  height: 6px;
+  border-radius: 3px;
+  background: #000b06;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* the shade the camera throws on the photo as it comes out */
+.lip {
+  position: absolute;
+  z-index: 2;
+  top: 31px;
+  left: calc(50% - 174px);
+  width: 348px;
+  height: 22px;
+  background: linear-gradient(rgba(0, 11, 6, 0.42), rgba(0, 11, 6, 0));
+  pointer-events: none;
+}
+
+/* It hides the photo until it has left the slot. */
+.outlet {
+  position: absolute;
+  z-index: 1;
+  top: 31px;
+  right: 0;
+  bottom: -40px;
+  left: 0;
+  clip-path: inset(0 -60px); /* wide enough for the shadow on both sides */
+}
+
+.outlet[data-free] {
+  z-index: 3;
+  clip-path: none;
+}
+
+.print {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  box-sizing: border-box;
+  width: 340px;
+  margin-left: -170px;
+  padding: 18px 18px 0;
+  border-radius: 3px;
+  background: #f7f5ee;
+  box-shadow: var(--print-shadow);
+  transform: translateY(-410px);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.outlet[data-free] .print {
+  cursor: grab;
+}
+
+.outlet[data-free] .print[data-held] {
+  cursor: grabbing;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #1d2b27;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 57% 40%;
+  transform: scale(1.12);
+  transform-origin: 57% 46%;
+  pointer-events: none;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background: #1d2b27;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  height: 80px;
+  margin: 0;
+  color: #03231a;
+  font: 400 36px/1 var(--font-pen), cursive;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.caption[data-shown] {
+  clip-path: inset(0 0 0 0);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 24px;
+  border: 1.5px solid #dbf0d9;
+  border-radius: 27px;
+  background: #dbf0d9;
+  color: #03231a;
+  font: 600 17px/1 var(--font);
+  cursor: pointer;
+  transition: opacity 0.25s;
+}
+
+:global(html[data-theme="light"]) .action {
+  border-color: #03231a;
+}
+
+.action[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.skip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 15px/1 var(--font);
+  cursor: pointer;
+}
+
+.hint {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  text-wrap: balance;
+}
+
+@media (max-width: 1231.98px) {
+  .side {
+    flex: 0 0 420px;
+    min-width: 0;
+  }
+
+  /* a finger can still scroll the page from the photo */
+  .print {
+    touch-action: pan-y;
+  }
+}
+
+@media (max-width: 963.98px) {
+  .side {
+    flex-basis: 340px;
+  }
+
+  .stage {
+    --drawn: calc(340 / 392);
+
+    margin-bottom: calc(560px * (var(--drawn) - 1));
+    transform: scale(var(--drawn));
+    transform-origin: 50% 0;
+  }
+}
+
+@media (max-width: 743.98px) {
+  .side {
+    flex: 1 1 100%;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .stage {
+    --drawn: min(1, tan(atan2(calc(100vw - 40px), 392px)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controls {
+    display: none;
+  }
+
+  .outlet[data-free] .print {
+    cursor: default;
+  }
+
+  .caption {
+    transition: none;
+  }
+}

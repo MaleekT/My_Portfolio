@@ -4,6 +4,9 @@ CLAUDE.md
 
 # Build output (do not track)
 .next/
+out/
+.wrangler/
+*.tsbuildinfo
 # Design reference, not part of the site
 Portfolio redesign challenge-handoff/
 
@@ -11,3 +14,4 @@ Portfolio redesign challenge-handoff/
 .env
 .env.*
 !.env.example
+.dev.vars*

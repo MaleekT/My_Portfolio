@@ -1,220 +1,106 @@
-@import "tailwindcss";
+/* Two themes, one palette. The pull cord writes data-theme on <html>; dark is the default. */
+:root {
+  --bg: #03231a;
+  --surface: #0a3629;
+  --ink: #fbf6ec;
+  --muted: #afcbbb;
+  --line: rgba(251, 246, 236, 0.18);
+  --accent: #86d3a5;
 
-/* Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Void Signal Design Tokens (dark only) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
-:root,
-[data-theme="dark"] {
-  --bg-primary: #08090a;
-  --bg-secondary: #0e1011;
-  --bg-elevated: #111315;
-  --surface-3: #14171a;
+  --card: #dbf0d9;
+  --card-ink: #03231a;
+  --card-muted: rgba(3, 35, 26, 0.78);
 
-  --text-primary: #f2f4ef;
-  --text-secondary: #c2c8bf;
-  --text-muted: #9aa39a;
-  --text-dim: #7a8579;
-  --placeholder: #5d6560;
+  --sage: #dbf0d9;
+  --forest: #03231a;
 
-  --accent: #c9fa4d;
-  --accent-hover: #d4ff6b;
-  --accent-subtle: rgba(201, 250, 77, 0.1);
-  --accent-glow: rgba(201, 250, 77, 0.12);
-
-  --border: rgba(255, 255, 255, 0.1);
-  --border-hover: rgba(255, 255, 255, 0.15);
-  --border-accent: rgba(201, 250, 77, 0.4);
-
-  /* Spacing scale */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 32px;
-  --space-xl: 64px;
-  --space-2xl: 96px;
-  --space-3xl: 128px;
-  --space-section: 160px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --font: var(--font-grotesk), system-ui, sans-serif;
+  color-scheme: dark;
 }
 
-/* Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Tailwind Theme Inline Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
-@theme inline {
-  --color-bg-primary: var(--bg-primary);
-  --color-bg-secondary: var(--bg-secondary);
-  --color-bg-elevated: var(--bg-elevated);
-  --color-surface-3: var(--surface-3);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
-  --color-text-dim: var(--text-dim);
-  --color-placeholder: var(--placeholder);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-subtle: var(--accent-subtle);
-  --color-accent-glow: var(--accent-glow);
-  --color-border: var(--border);
-  --color-border-hover: var(--border-hover);
-  --color-border-accent: var(--border-accent);
+:root[data-theme="light"] {
+  --bg: #fafcf5;
+  --surface: #e9f3e4;
+  --ink: #03231a;
+  --muted: #35554a;
+  --line: rgba(3, 35, 26, 0.18);
+  --accent: #0b7049;
 
-  --spacing: 0.25rem;
-
-  --font-display: var(--font-syne), sans-serif;
-  --font-body: var(--font-space-grotesk), sans-serif;
-  --font-mono: var(--font-jetbrains-mono), monospace;
-
-  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --card: #03231a;
+  --card-ink: #dbf0d9;
+  --card-muted: rgba(219, 240, 217, 0.78);
+  color-scheme: light;
 }
 
-/* Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Base Styles Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
-@layer base {
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: auto;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  body {
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    font-family: var(--font-space-grotesk), sans-serif;
-    font-size: 16px;
-    line-height: 1.7;
-    overflow-x: hidden;
-    position: relative;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    word-break: normal;
-    overflow-wrap: normal;
-    hyphens: none;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
-/* Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Void Signal background layers (fixed, behind content) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
-@layer base {
-  /* Film grain */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.06;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  }
-
-  /* Radial accent wash + horizontal scanlines */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      radial-gradient(120% 80% at 50% -10%, rgba(201, 250, 77, 0.1), transparent 55%),
-      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 46px;
-  }
-
-  /* Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Selection Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
-  ::selection {
-    background-color: var(--accent);
-    color: var(--bg-primary);
-  }
-
-  ::-moz-selection {
-    background-color: var(--accent);
-    color: var(--bg-primary);
-  }
-
-  /* Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Scrollbar Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: var(--bg-primary);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--accent);
-    border-radius: 3px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent-hover);
-  }
-
-  html {
-    scrollbar-width: thin;
-    scrollbar-color: var(--accent) var(--bg-primary);
-  }
-
-  /* Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Focus Styles Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
-  *:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
 }
 
-/* Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Responsive Spacing Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
-@media (max-width: 767px) {
-  :root {
-    --space-section: 96px;
-    --space-3xl: 96px;
-  }
+button,
+input,
+textarea {
+  font-family: inherit;
 }
 
-/* Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Void Signal Keyframes Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
-@keyframes vs-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@keyframes vs-float {
-  0%, 100% { transform: translateY(0) rotate(-4deg); }
-  50% { transform: translateY(-12px) rotate(-4deg); }
-}
-
-.vs-marquee-track {
-  display: inline-flex;
+/* Read by screen readers, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
-  animation: vs-marquee 26s linear infinite;
-  will-change: transform;
 }
 
-.vs-float {
-  animation: vs-float 6s ease-in-out infinite;
+/* The 404 page. It lives here because Next.js would load a stylesheet of its own on every other page too. */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 1200px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 32px;
 }
 
-/* Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Reduced Motion Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+.not-found h1 {
+  margin: 0;
+  font-size: clamp(34px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
-.vs-marquee-track,
-.vs-float {
-  animation-play-state: paused;
+.not-found p {
+  margin: 16px 0 28px;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.55;
 }
 
-[data-ambient-ready="true"] .vs-marquee-track,
-.vs-float[data-ambient-ready="true"] {
-  animation-play-state: running;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .process-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--border-accent);
-  }
+.not-found a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 0 26px;
+  border-radius: 27px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
 }
